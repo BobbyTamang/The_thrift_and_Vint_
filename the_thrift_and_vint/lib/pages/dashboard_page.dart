@@ -11,6 +11,7 @@ class Item {
   final IconData icon;
   final Color color;
   final String condition;
+  final String imagePath;
 
   const Item(
     this.name,
@@ -19,26 +20,28 @@ class Item {
     this.icon,
     this.color,
     this.condition,
+    this.imagePath,
   );
 }
 
 const items = [
-  Item('Denim Jacket', '\$45', 'Jackets', Icons.checkroom_rounded,
-      Color(0xFFD9E8F5), 'Excellent'),
-  Item('Floral Dress', '\$38', 'Dresses', Icons.dry_cleaning_rounded,
-      Color(0xFFF4D8DF), 'Good'),
-  Item('Striped Shirt', '\$20', 'Shirts', Icons.checkroom_rounded,
-      Color(0xFFDCE8D6), 'Excellent'),
-  Item('Leather Boots', '\$60', 'Shoes', Icons.directions_walk_rounded,
-      Color(0xFFDCCCBF), 'Good'),
-  Item('Winter Coat', '\$75', 'Jackets', Icons.dry_cleaning_rounded,
-      Color(0xFFF1D7BC), 'Like new'),
-  Item('Midi Dress', '\$42', 'Dresses', Icons.checkroom_rounded,
-      Color(0xFFE2D8ED), 'Excellent'),
-  Item('Canvas Tote', '\$24', 'Accessories', Icons.shopping_bag_outlined,
-      Color(0xFFD5E5E1), 'Good'),
-  Item('Vintage Blazer', '\$55', 'Jackets', Icons.checkroom_rounded,
-      Color(0xFFE7D6C9), 'Like new'),
+  Item('Denim Jacket', 'Rs. 4,500', 'Jackets', Icons.checkroom_rounded,
+      Color(0xFFD9E8F5), 'Excellent', 'assets/images/denim-jacket.jpg'),
+  Item('Floral Dress', 'Rs. 3,800', 'Dresses', Icons.dry_cleaning_rounded,
+      Color(0xFFF4D8DF), 'Good', 'assets/images/floral-dress.jpg'),
+  Item('Striped Shirt', 'Rs. 1,800', 'Shirts', Icons.checkroom_rounded,
+      Color(0xFFDCE8D6), 'Excellent', 'assets/images/striped-shirt.jpg'),
+  Item('Leather Boots', 'Rs. 6,500', 'Shoes', Icons.directions_walk_rounded,
+      Color(0xFFDCCCBF), 'Good', 'assets/images/leather-boots.jpg'),
+  Item('Winter Coat', 'Rs. 7,500', 'Jackets', Icons.dry_cleaning_rounded,
+      Color(0xFFF1D7BC), 'Like new', 'assets/images/winter-coat.jpg'),
+  Item('Midi Dress', 'Rs. 4,200', 'Dresses', Icons.checkroom_rounded,
+      Color(0xFFE2D8ED), 'Excellent', 'assets/images/midi-dress.jpg'),
+  Item('Canvas Tote', 'Rs. 1,200', 'Accessories',
+      Icons.shopping_bag_outlined, Color(0xFFD5E5E1), 'Good',
+      'assets/images/canvas-tote.jpg'),
+  Item('Vintage Blazer', 'Rs. 5,500', 'Jackets', Icons.checkroom_rounded,
+      Color(0xFFE7D6C9), 'Like new', 'assets/images/vintage-blazer.jpg'),
 ];
 
 const categories = ['All', 'Jackets', 'Dresses', 'Shirts', 'Shoes'];
@@ -519,11 +522,18 @@ class ItemCard extends StatelessWidget {
             Expanded(
               child: Stack(
                 children: [
-                  Container(
-                    color: item.color,
+                  SizedBox(
                     width: double.infinity,
-                    alignment: Alignment.center,
-                    child: Icon(item.icon, size: 58, color: AppColors.rust),
+                    child: Image.asset(
+                      item.imagePath,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(
+                        color: item.color,
+                        alignment: Alignment.center,
+                        child: Icon(item.icon,
+                            size: 58, color: AppColors.rust),
+                      ),
+                    ),
                   ),
                   Positioned(
                     top: 8,
