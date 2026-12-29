@@ -4,15 +4,22 @@ import '../main.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
-// Each slide has an icon, a title and a short text.
-// Add or remove items here to change the number of pages.
 const slides = [
-  (Icons.checkroom_rounded, 'Discover pre-loved finds',
-      'Browse vintage and thrifted pieces from sellers you can trust.'),
-  (Icons.sell_outlined, 'Sell what you no longer wear',
-      'List an item in minutes and give your clothes a second life.'),
-  (Icons.eco_outlined, 'Join the circle',
-      'Good finds. Smaller footprint. Create your account today.'),
+  (
+    Icons.checkroom_rounded,
+    'Discover pre-loved finds',
+    'Browse vintage and thrifted pieces chosen by the community.'
+  ),
+  (
+    Icons.sell_outlined,
+    'Sell what you no longer wear',
+    'List an item in minutes and give your clothes a second life.'
+  ),
+  (
+    Icons.eco_outlined,
+    'Join the circle',
+    'Good finds. Smaller footprint. Create your account today.'
+  ),
 ];
 
 class OnboardingPage extends StatefulWidget {
@@ -24,20 +31,18 @@ class OnboardingPage extends StatefulWidget {
 
 class _OnboardingPageState extends State<OnboardingPage> {
   final _controller = PageController();
-  int _page = 0; // which slide we are on
+  int _page = 0;
 
-  bool get _isLast => _page == slides.length - 1;
-
-  void _goToLogin() => Navigator.pushReplacementNamed(context, Routes.login);
+  void _goToLogin() =>
+      Navigator.pushReplacementNamed(context, Routes.login);
 
   void _next() {
-    if (_isLast) {
+    if (_page == slides.length - 1) {
       _goToLogin();
     } else {
       _controller.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOutCubic);
     }
   }
 
@@ -47,84 +52,88 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top: Skip button
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: _goToLogin,
-                child: const Text('Skip',
-                    style: TextStyle(color: AppColors.rust)),
-              ),
+                  onPressed: _goToLogin,
+                  child: const Text('Skip',
+                      style: TextStyle(color: AppColors.rust))),
             ),
-
-            // Middle: the slides
             Expanded(
               child: PageView.builder(
                 controller: _controller,
                 itemCount: slides.length,
-                onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (_, i) {
-                  final (icon, title, text) = slides[i];
+                onPageChanged: (index) => setState(() => _page = index),
+                itemBuilder: (_, index) {
+                  final (icon, title, text) = slides[index];
                   return Padding(
-                    padding: const EdgeInsets.all(32),
+                    padding: const EdgeInsets.fromLTRB(30, 20, 30, 20),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CircleAvatar(
-                          radius: 90,
-                          backgroundColor: AppColors.field,
-                          child: Icon(icon, size: 90, color: AppColors.orange),
+                        Container(
+                          width: 180,
+                          height: 180,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFE7D8CC),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(icon,
+                              size: 88, color: AppColors.rust),
                         ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 38),
                         Text(title,
                             textAlign: TextAlign.center,
-                            style: AppTheme.brand(size: 28)),
-                        const SizedBox(height: 12),
+                            style: AppTheme.brand(size: 30)),
+                        const SizedBox(height: 14),
                         Text(text,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 16)),
+                            style: const TextStyle(
+                                color: AppColors.muted,
+                                fontSize: 15,
+                                height: 1.55)),
                       ],
                     ),
                   );
                 },
               ),
             ),
-
-            // Dots
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 for (int i = 0; i < slides.length; i++)
-                  Container(
-                    margin: const EdgeInsets.all(4),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
                     width: i == _page ? 24 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == _page ? AppColors.orange : AppColors.divider,
-                      borderRadius: BorderRadius.circular(4),
+                      color: i == _page
+                          ? AppColors.orange
+                          : AppColors.divider,
+                      borderRadius: BorderRadius.circular(5),
                     ),
                   ),
               ],
             ),
-
-            // Bottom: Back + Next buttons
             Padding(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
               child: Row(
                 children: [
                   if (_page > 0) ...[
-                    OutlinedButton(
+                    IconButton(
                       onPressed: () => _controller.previousPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      ),
-                      child: const Text('Back'),
+                          duration: const Duration(milliseconds: 320),
+                          curve: Curves.easeOutCubic),
+                      icon: const Icon(Icons.arrow_back_rounded),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                   ],
                   Expanded(
                     child: PrimaryButton(
-                      label: _isLast ? 'Get started →' : 'Next →',
+                      label: _page == slides.length - 1
+                          ? 'Get started'
+                          : 'Next',
                       onPressed: _next,
                     ),
                   ),
