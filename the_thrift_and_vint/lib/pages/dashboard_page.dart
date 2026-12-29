@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../main.dart';
 import '../theme.dart';
@@ -208,7 +208,7 @@ class _HomeTab extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
           sliver: SliverToBoxAdapter(
-            child: _SearchField(value: search, onChanged: onSearch),
+            child: _SearchField(onChanged: onSearch),
           ),
         ),
         SliverPadding(
@@ -279,7 +279,7 @@ class _BrowseTab extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
-          child: _SearchField(value: search, onChanged: onSearch),
+          child: _SearchField(onChanged: onSearch),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -430,10 +430,9 @@ class _ProfileTile extends StatelessWidget {
 }
 
 class _SearchField extends StatelessWidget {
-  final String value;
   final ValueChanged<String> onChanged;
 
-  const _SearchField({required this.value, required this.onChanged});
+  const _SearchField({required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
