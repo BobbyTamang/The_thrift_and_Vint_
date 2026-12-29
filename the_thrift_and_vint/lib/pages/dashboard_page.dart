@@ -47,6 +47,9 @@ const items = [
       'assets/images/figma-chocolate-bag.png'),
   Item('Vintage Blazer', 'Rs. 5,500', 'Jackets', Icons.checkroom_rounded,
       Color(0xFFE7D6C9), 'Like new', 'assets/images/vintage-blazer.jpg'),
+  Item('Chocolate Suede Bootie', 'Rs. 22,720', 'Shoes',
+      Icons.directions_walk_rounded, Color(0xFFDCCCBF), 'Good',
+      'assets/images/shoeinn-dusty-bootie.png'),
 ];
 
 const categories = [
@@ -540,7 +543,8 @@ class ItemCard extends StatelessWidget {
                     child: Image.asset(
                       item.imagePath,
                       fit: item.imagePath.contains('figma') ||
-                              item.imagePath.contains('ragstock')
+                              item.imagePath.contains('ragstock') ||
+                              item.imagePath.contains('shoeinn')
                           ? BoxFit.contain
                           : BoxFit.cover,
                       errorBuilder: (_, _, _) => Container(
