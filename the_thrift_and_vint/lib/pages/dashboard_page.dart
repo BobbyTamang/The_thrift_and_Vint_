@@ -29,7 +29,8 @@ const items = [
       Icons.checkroom_rounded, Color(0xFFD9E8F5), 'Excellent',
       'assets/images/figma-denim-jacket.png'),
   Item('Floral Dress', 'Rs. 3,800', 'Dresses', Icons.dry_cleaning_rounded,
-      Color(0xFFF4D8DF), 'Good', 'assets/images/floral-dress.jpg'),
+      Color(0xFFF4D8DF), 'Good',
+      'assets/images/ragstock-white-floral-dress.jpg'),
   Item('White Vintage Sweater', 'Rs. 3,000', 'Sweaters',
       Icons.checkroom_rounded, Color(0xFFDCE8D6), 'Excellent',
       'assets/images/figma-white-sweater.png'),
@@ -39,7 +40,8 @@ const items = [
   Item('Winter Coat', 'Rs. 7,500', 'Jackets', Icons.dry_cleaning_rounded,
       Color(0xFFF1D7BC), 'Like new', 'assets/images/winter-coat.jpg'),
   Item('Midi Dress', 'Rs. 4,200', 'Dresses', Icons.checkroom_rounded,
-      Color(0xFFE2D8ED), 'Excellent', 'assets/images/midi-dress.jpg'),
+      Color(0xFFE2D8ED), 'Excellent',
+      'assets/images/ragstock-vintage-floral-dress.jpg'),
   Item('Chocolate Shoulder Bag', 'Rs. 15,000', 'Accessories',
       Icons.shopping_bag_outlined, Color(0xFFD5E5E1), 'Good',
       'assets/images/figma-chocolate-bag.png'),
@@ -537,7 +539,8 @@ class ItemCard extends StatelessWidget {
                     width: double.infinity,
                     child: Image.asset(
                       item.imagePath,
-                      fit: item.imagePath.contains('figma')
+                      fit: item.imagePath.contains('figma') ||
+                              item.imagePath.contains('ragstock')
                           ? BoxFit.contain
                           : BoxFit.cover,
                       errorBuilder: (_, _, _) => Container(
