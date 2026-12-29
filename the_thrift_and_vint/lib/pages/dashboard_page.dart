@@ -25,26 +25,37 @@ class Item {
 }
 
 const items = [
-  Item('Denim Jacket', 'Rs. 4,500', 'Jackets', Icons.checkroom_rounded,
-      Color(0xFFD9E8F5), 'Excellent', 'assets/images/denim-jacket.jpg'),
+  Item('Vintage Leather Jacket', 'Rs. 2,500', 'Jackets',
+      Icons.checkroom_rounded, Color(0xFFD9E8F5), 'Excellent',
+      'assets/images/figma-denim-jacket.png'),
   Item('Floral Dress', 'Rs. 3,800', 'Dresses', Icons.dry_cleaning_rounded,
       Color(0xFFF4D8DF), 'Good', 'assets/images/floral-dress.jpg'),
-  Item('Striped Shirt', 'Rs. 1,800', 'Shirts', Icons.checkroom_rounded,
-      Color(0xFFDCE8D6), 'Excellent', 'assets/images/striped-shirt.jpg'),
-  Item('Leather Boots', 'Rs. 6,500', 'Shoes', Icons.directions_walk_rounded,
-      Color(0xFFDCCCBF), 'Good', 'assets/images/leather-boots.jpg'),
+  Item('White Vintage Sweater', 'Rs. 3,000', 'Sweaters',
+      Icons.checkroom_rounded, Color(0xFFDCE8D6), 'Excellent',
+      'assets/images/figma-white-sweater.png'),
+  Item('Vintage Denim Jeans', 'Rs. 2,500', 'Jeans',
+      Icons.directions_walk_rounded, Color(0xFFDCCCBF), 'Good',
+      'assets/images/figma-vintage-jean.png'),
   Item('Winter Coat', 'Rs. 7,500', 'Jackets', Icons.dry_cleaning_rounded,
       Color(0xFFF1D7BC), 'Like new', 'assets/images/winter-coat.jpg'),
   Item('Midi Dress', 'Rs. 4,200', 'Dresses', Icons.checkroom_rounded,
       Color(0xFFE2D8ED), 'Excellent', 'assets/images/midi-dress.jpg'),
-  Item('Canvas Tote', 'Rs. 1,200', 'Accessories',
+  Item('Chocolate Shoulder Bag', 'Rs. 15,000', 'Accessories',
       Icons.shopping_bag_outlined, Color(0xFFD5E5E1), 'Good',
-      'assets/images/canvas-tote.jpg'),
+      'assets/images/figma-chocolate-bag.png'),
   Item('Vintage Blazer', 'Rs. 5,500', 'Jackets', Icons.checkroom_rounded,
       Color(0xFFE7D6C9), 'Like new', 'assets/images/vintage-blazer.jpg'),
 ];
 
-const categories = ['All', 'Jackets', 'Dresses', 'Shirts', 'Shoes'];
+const categories = [
+  'All',
+  'Jackets',
+  'Dresses',
+  'Shirts',
+  'Sweaters',
+  'Jeans',
+  'Shoes'
+];
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -526,7 +537,9 @@ class ItemCard extends StatelessWidget {
                     width: double.infinity,
                     child: Image.asset(
                       item.imagePath,
-                      fit: BoxFit.cover,
+                      fit: item.imagePath.contains('figma')
+                          ? BoxFit.contain
+                          : BoxFit.cover,
                       errorBuilder: (_, _, _) => Container(
                         color: item.color,
                         alignment: Alignment.center,
