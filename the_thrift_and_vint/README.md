@@ -1,6 +1,14 @@
 # the_thrift_and_vint
 
-A new Flutter project.
+A Flutter thrift and vintage marketplace prototype built with Sprint 2 features.
+
+## Sprint 2
+
+- Dashboard with Home, Browse, Favorites, and Profile bottom navigation.
+- Dummy catalog data, category filters, search, and favorites.
+- Local Poppins and DM Serif Display fonts.
+- Redesigned splash, onboarding, login, signup, and dashboard pages.
+- Dashboard widget test for bottom navigation.
 
 ## Getting Started
 
