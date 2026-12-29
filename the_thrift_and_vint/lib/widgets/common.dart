@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
@@ -27,7 +27,7 @@ class HeroImage extends StatelessWidget {
       child: Image.asset(
         'assets/images/hero.jpg',
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(
+        errorBuilder: (_, _, _) => Container(
           color: AppColors.field,
           alignment: Alignment.center,
           child: const Icon(
@@ -107,10 +107,16 @@ class AuthField extends StatelessWidget {
           horizontal: 14,
           vertical: 20,
         ),
-        border: InputBorder.none,
-        enabledBorder: InputBorder.none,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
         focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.orange, width: 1.5),
         ),
         errorBorder: const OutlineInputBorder(
@@ -145,7 +151,8 @@ class PrimaryButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.orange,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
         child: Text(label),
@@ -175,7 +182,8 @@ class SocialButton extends StatelessWidget {
         style: TextButton.styleFrom(
           backgroundColor: AppColors.field,
           foregroundColor: AppColors.text,
-          shape: const RoundedRectangleBorder(),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

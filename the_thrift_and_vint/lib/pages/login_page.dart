@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../main.dart';
 import '../theme.dart';
@@ -16,7 +16,6 @@ class _LoginPageState extends State<LoginPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _hide = true;
-  bool _remember = false;
 
   void _logIn() {
     if (!_form.currentState!.validate()) return;
@@ -24,97 +23,85 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 18, 24, 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(16),
-                child: BrandTitle(),
-              ),
-              const HeroImage(),
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Form(
-                  key: _form,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const WelcomeLabel(),
-                      const SizedBox(height: 24),
-                      SocialButton(
-                        label: 'Sign in with Google',
+              const BrandTitle(size: 25),
+              const SizedBox(height: 38),
+              Text('Welcome back',
+                  style: AppTheme.brand(size: 38)),
+              const SizedBox(height: 8),
+              const Text('Sign in to continue your circle.',
+                  style: TextStyle(color: AppColors.muted, fontSize: 15)),
+              const SizedBox(height: 32),
+              Form(
+                key: _form,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const FieldLabel('Email address'),
+                    AuthField(
+                      controller: _email,
+                      hint: 'you@example.com',
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) => value != null &&
+                              value.contains('@')
+                          ? null
+                          : 'Enter a valid email',
+                    ),
+                    const SizedBox(height: 20),
+                    const FieldLabel('Password'),
+                    AuthField(
+                      controller: _password,
+                      hint: 'Enter your password',
+                      obscure: _hide,
+                      validator: (value) =>
+                          value != null && value.isNotEmpty
+                              ? null
+                              : 'Password is required',
+                      suffix: IconButton(
+                        onPressed: () => setState(() => _hide = !_hide),
+                        icon: Icon(_hide
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined),
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    PrimaryButton(label: 'Log in', onPressed: _logIn),
+                    const SizedBox(height: 22),
+                    const OrDivider(),
+                    const SizedBox(height: 22),
+                    SocialButton(
+                        label: 'Continue with Google',
                         icon: const GoogleIcon(),
-                        onPressed: () {},
-                      ),
-                      const SizedBox(height: 16),
-                      SocialButton(
-                        label: 'Sign in with Facebook',
+                        onPressed: () {}),
+                    const SizedBox(height: 12),
+                    SocialButton(
+                        label: 'Continue with Facebook',
                         icon: const FacebookIcon(),
-                        onPressed: () {},
+                        onPressed: () {}),
+                    const SizedBox(height: 26),
+                    Center(
+                      child: TextButton(
+                        onPressed: () =>
+                            Navigator.pushNamed(context, Routes.signup),
+                        child: const Text('New to the circle? Create account',
+                            style: TextStyle(color: AppColors.rust)),
                       ),
-                      const SizedBox(height: 24),
-                      const OrDivider(),
-                      const SizedBox(height: 24),
-                      const FieldLabel('Email Address'),
-                      AuthField(
-                        controller: _email,
-                        hint: 'you@example.com',
-                        keyboardType: TextInputType.emailAddress,
-                        validator: (v) => (v == null || !v.contains('@'))
-                            ? 'Enter a valid email'
-                            : null,
-                      ),
-                      const SizedBox(height: 20),
-                      const FieldLabel('Password'),
-                      AuthField(
-                        controller: _password,
-                        hint: 'Enter your password',
-                        obscure: _hide,
-                        validator: (v) => (v == null || v.isEmpty)
-                            ? 'Password is required'
-                            : null,
-                        suffix: IconButton(
-                          icon: Icon(
-                            _hide ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                            color: AppColors.muted,
-                          ),
-                          onPressed: () => setState(() => _hide = !_hide),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: _remember,
-                            activeColor: AppColors.orange,
-                            onChanged: (v) => setState(() => _remember = v!),
-                          ),
-                          const Text('Remember me'),
-                          const Spacer(),
-                          const Text(
-                            'Forgot Password ?',
-                            style: TextStyle(color: AppColors.error),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      PrimaryButton(label: 'Log in  →', onPressed: _logIn),
-                      Center(
-                        child: TextButton(
-                          onPressed: () =>
-                              Navigator.pushNamed(context, Routes.signup),
-                          child: const Text(
-                            'Create a Account?',
-                            style: TextStyle(color: AppColors.orange),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],
