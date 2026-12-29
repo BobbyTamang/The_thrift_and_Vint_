@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
@@ -27,7 +27,7 @@ class HeroImage extends StatelessWidget {
       child: Image.asset(
         'assets/images/hero.jpg',
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(
+        errorBuilder: (_, _, _) => Container(
           color: AppColors.field,
           alignment: Alignment.center,
           child: const Icon(
