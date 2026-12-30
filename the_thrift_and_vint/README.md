@@ -41,6 +41,13 @@ A few resources to get you started if this is your first Flutter project:
 - [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
 - [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
+## Development Notes
+
+- Dashboard catalog and UI data live in
+  `lib/pages/dashboard_page.dart`.
+- Local fonts are registered in `pubspec.yaml` and loaded from `assets/fonts`.
+- Catalog images are stored in `assets/images`.
+
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
