@@ -2,6 +2,11 @@
 
 A Flutter thrift and vintage marketplace prototype built with Sprint 2 features.
 
+## Project Status
+
+Sprint 2 adds the marketplace dashboard experience, reusable catalog data,
+navigation, search, category filters, favorites, and a profile area.
+
 ## Sprint 2
 
 - Dashboard with Home, Browse, Favorites, and Profile bottom navigation.
