@@ -4,14 +4,12 @@ import '../main.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
+// ---------- Data ----------
+
 class Item {
-  final String name;
-  final String price;
-  final String category;
-  final IconData icon;
-  final Color color;
-  final String condition;
-  final String imagePath;
+  final String name, price, category, condition, size, imagePath;
+  final IconData icon; // shown if the image fails to load
+  final Color color; // background behind that icon
 
   const Item(
     this.name,
@@ -20,32 +18,104 @@ class Item {
     this.icon,
     this.color,
     this.condition,
+    this.size,
     this.imagePath,
   );
 }
 
+const _img = 'assets/images';
+
 const items = [
-  Item('Vintage Leather Jacket', 'Rs. 2,500', 'Jackets',
-      Icons.checkroom_rounded, Color(0xFFD9E8F5), 'Excellent',
-      'assets/images/figma-denim-jacket.png'),
-  Item('Floral Dress', 'Rs. 3,800', 'Dresses', Icons.dry_cleaning_rounded,
-      Color(0xFFF4D8DF), 'Good',
-      'assets/images/ragstock-white-floral-dress.jpg'),
-  Item('White Vintage Sweater', 'Rs. 3,000', 'Sweaters',
-      Icons.checkroom_rounded, Color(0xFFDCE8D6), 'Excellent',
-      'assets/images/figma-white-sweater.png'),
-  Item('Vintage Denim Jeans', 'Rs. 2,500', 'Jeans',
-      Icons.directions_walk_rounded, Color(0xFFDCCCBF), 'Good',
-      'assets/images/figma-vintage-jean.png'),
-  Item('Midi Dress', 'Rs. 4,200', 'Dresses', Icons.checkroom_rounded,
-      Color(0xFFE2D8ED), 'Excellent',
-      'assets/images/ragstock-vintage-floral-dress.jpg'),
-  Item('Chocolate Shoulder Bag', 'Rs. 15,000', 'Accessories',
-      Icons.shopping_bag_outlined, Color(0xFFD5E5E1), 'Good',
-      'assets/images/figma-chocolate-bag.png'),
-  Item('Chocolate Suede Bootie', 'Rs. 2,000', 'Shoes',
-      Icons.directions_walk_rounded, Color(0xFFDCCCBF), 'Good',
-      'assets/images/shoeinn-dusty-bootie.png'),
+  Item(
+    'Vintage Leather Jacket',
+    'Rs. 2,500',
+    'Jackets',
+    Icons.checkroom_rounded,
+    Color(0xFFD9E8F5),
+    'Excellent',
+    'M',
+    '$_img/figma-denim-jacket.png',
+  ),
+  Item(
+    'Floral Dress',
+    'Rs. 3,800',
+    'Dresses',
+    Icons.dry_cleaning_rounded,
+    Color(0xFFF4D8DF),
+    'Good',
+    'S',
+    '$_img/ragstock-white-floral-dress.jpg',
+  ),
+  Item(
+    'White Vintage Sweater',
+    'Rs. 3,000',
+    'Sweaters',
+    Icons.checkroom_rounded,
+    Color(0xFFDCE8D6),
+    'Excellent',
+    'M',
+    '$_img/figma-white-sweater.png',
+  ),
+  Item(
+    'Vintage Denim Jeans',
+    'Rs. 2,500',
+    'Jeans',
+    Icons.directions_walk_rounded,
+    Color(0xFFDCCCBF),
+    'Good',
+    '30',
+    '$_img/figma-vintage-jean.png',
+  ),
+  Item(
+    'New York Polo Shirt',
+    'Rs. 2,000',
+    'Shirts',
+    Icons.checkroom_rounded,
+    Color(0xFFD9E8F5),
+    'Good',
+    'L',
+    '$_img/pinterest-shirt-1.jpg',
+  ),
+  Item(
+    'Lost Archive Graphic Tee',
+    'Rs. 1,800',
+    'Shirts',
+    Icons.checkroom_rounded,
+    Color(0xFFE2D8ED),
+    'Excellent',
+    'M',
+    '$_img/pinterest-shirt-2.jpg',
+  ),
+  Item(
+    'Midi Dress',
+    'Rs. 4,200',
+    'Dresses',
+    Icons.checkroom_rounded,
+    Color(0xFFE2D8ED),
+    'Excellent',
+    'M',
+    '$_img/ragstock-vintage-floral-dress.jpg',
+  ),
+  Item(
+    'Chocolate Shoulder Bag',
+    'Rs. 1,500',
+    'Accessories',
+    Icons.shopping_bag_outlined,
+    Color(0xFFD5E5E1),
+    'Good',
+    'One Size',
+    '$_img/figma-chocolate-bag.png',
+  ),
+  Item(
+    'Chocolate Suede Bootie',
+    'Rs. 2,000',
+    'Shoes',
+    Icons.directions_walk_rounded,
+    Color(0xFFDCCCBF),
+    'Good',
+    '38',
+    '$_img/shoeinn-dusty-bootie.png',
+  ),
 ];
 
 const categories = [
@@ -55,8 +125,10 @@ const categories = [
   'Shirts',
   'Sweaters',
   'Jeans',
-  'Shoes'
+  'Shoes',
 ];
+
+// ---------- Screen ----------
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -71,388 +143,134 @@ class _DashboardPageState extends State<DashboardPage> {
   String _search = '';
   final Set<String> _favourites = {};
 
-  List<Item> get _visibleItems => items.where((item) {
-        final categoryMatch =
-            _category == 'All' || item.category == _category;
-        final searchMatch =
-            item.name.toLowerCase().contains(_search.toLowerCase());
-        return categoryMatch && searchMatch;
-      }).toList();
+  List<Item> get _visibleItems => items
+      .where(
+        (item) =>
+            (_category == 'All' || item.category == _category) &&
+            item.name.toLowerCase().contains(_search.toLowerCase()),
+      )
+      .toList();
 
-  void _toggleFavourite(String name) {
-    setState(() {
-      if (_favourites.contains(name)) {
-        _favourites.remove(name);
-      } else {
-        _favourites.add(name);
-      }
-    });
-  }
+  void _logout() =>
+      Navigator.pushNamedAndRemoveUntil(context, Routes.login, (_) => false);
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      _HomeTab(
-        visibleItems: _visibleItems,
-        category: _category,
-        search: _search,
-        favourites: _favourites,
-        onSearch: (value) => setState(() => _search = value),
-        onCategory: (value) => setState(() => _category = value),
-        onFavourite: _toggleFavourite,
-      ),
-      _BrowseTab(
-        visibleItems: _visibleItems,
-        category: _category,
-        search: _search,
-        favourites: _favourites,
-        onSearch: (value) => setState(() => _search = value),
-        onCategory: (value) => setState(() => _category = value),
-        onFavourite: _toggleFavourite,
-      ),
-      _FavouritesTab(
-        items: items.where((item) => _favourites.contains(item.name)).toList(),
-        favourites: _favourites,
-        onFavourite: _toggleFavourite,
-      ),
-      const _ProfileTab(),
-    ];
-
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _tab, children: pages)),
+      body: SafeArea(
+        child: IndexedStack(
+          index: _tab,
+          children: [_homeTab(), _browseTab(), _favouritesTab(), _profileTab()],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (index) => setState(() => _tab = index),
         backgroundColor: Colors.white,
         indicatorColor: AppColors.orange.withValues(alpha: .14),
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home'),
-          NavigationDestination(
-              icon: Icon(Icons.search_outlined),
-              selectedIcon: Icon(Icons.search_rounded),
-              label: 'Browse'),
-          NavigationDestination(
-              icon: Icon(Icons.favorite_border_rounded),
-              selectedIcon: Icon(Icons.favorite_rounded),
-              label: 'Favorites'),
-          NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
-              label: 'Profile'),
+        destinations: [
+          _navItem(Icons.home_outlined, Icons.home_rounded, 'Home'),
+          _navItem(Icons.search_outlined, Icons.search_rounded, 'Browse'),
+          _navItem(
+            Icons.favorite_border_rounded,
+            Icons.favorite_rounded,
+            'Favorites',
+          ),
+          _navItem(
+            Icons.person_outline_rounded,
+            Icons.person_rounded,
+            'Profile',
+          ),
         ],
       ),
     );
   }
-}
 
-class _HomeTab extends StatelessWidget {
-  final List<Item> visibleItems;
-  final String category;
-  final String search;
-  final Set<String> favourites;
-  final ValueChanged<String> onSearch;
-  final ValueChanged<String> onCategory;
-  final ValueChanged<String> onFavourite;
+  // ---------- Tabs ----------
 
-  const _HomeTab({
-    required this.visibleItems,
-    required this.category,
-    required this.search,
-    required this.favourites,
-    required this.onSearch,
-    required this.onCategory,
-    required this.onFavourite,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-          sliver: SliverToBoxAdapter(
-            child: Row(
-              children: [
-                const Expanded(child: BrandTitle(size: 25)),
-                IconButton(
-                  tooltip: 'Log out',
-                  onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                      context, Routes.login, (_) => false),
-                  icon: const Icon(Icons.logout_rounded),
-                ),
-              ],
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
-          sliver: SliverToBoxAdapter(
-            child: Container(
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                color: AppColors.rust,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('NEW CIRCLE DROP',
-                      style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                          letterSpacing: 1.4,
-                          fontWeight: FontWeight.w600)),
-                  SizedBox(height: 8),
-                  Text('Good finds,\nsmaller footprint.',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'DMSerifDisplay',
-                          fontSize: 30,
-                          height: 1.05)),
-                  SizedBox(height: 10),
-                  Text('Fresh pre-loved pieces added by the community.',
-                      style: TextStyle(color: Colors.white70, fontSize: 13)),
-                ],
-              ),
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-          sliver: SliverToBoxAdapter(
-            child: _SearchField(onChanged: onSearch),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
-          sliver: SliverToBoxAdapter(
-            child: _CategoryRow(
-              selected: category,
-              onSelected: onCategory,
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          sliver: SliverGrid(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: .72,
-            ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => ItemCard(
-                item: visibleItems[index],
-                isFavourite: favourites.contains(visibleItems[index].name),
-                onHeartTap: () =>
-                    onFavourite(visibleItems[index].name),
-              ),
-              childCount: visibleItems.length,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _BrowseTab extends StatelessWidget {
-  final List<Item> visibleItems;
-  final String category;
-  final String search;
-  final Set<String> favourites;
-  final ValueChanged<String> onSearch;
-  final ValueChanged<String> onCategory;
-  final ValueChanged<String> onFavourite;
-
-  const _BrowseTab({
-    required this.visibleItems,
-    required this.category,
-    required this.search,
-    required this.favourites,
-    required this.onSearch,
-    required this.onCategory,
-    required this.onFavourite,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget _homeTab() => _page([
+    Row(
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 22, 20, 12),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Browse the circle',
-                style: TextStyle(
-                    fontFamily: 'DMSerifDisplay', fontSize: 30)),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
-          child: _SearchField(onChanged: onSearch),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-          child: _CategoryRow(selected: category, onSelected: onCategory),
-        ),
-        Expanded(
-          child: visibleItems.isEmpty
-              ? const Center(child: Text('No items found'))
-              : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 14,
-                    crossAxisSpacing: 14,
-                    childAspectRatio: .72,
-                  ),
-                  itemCount: visibleItems.length,
-                  itemBuilder: (_, index) => ItemCard(
-                    item: visibleItems[index],
-                    isFavourite:
-                        favourites.contains(visibleItems[index].name),
-                    onHeartTap: () =>
-                        onFavourite(visibleItems[index].name),
-                  ),
-                ),
+        const Expanded(child: BrandTitle(size: 25)),
+        IconButton(
+          tooltip: 'Log out',
+          onPressed: _logout,
+          icon: const Icon(Icons.logout_rounded),
         ),
       ],
-    );
+    ),
+    const SizedBox(height: 16),
+    _banner(),
+    const SizedBox(height: 16),
+    ..._shopSection(),
+  ]);
+
+  Widget _browseTab() =>
+      _page([_title('Browse the circle'), ..._shopSection()]);
+
+  Widget _favouritesTab() {
+    final saved = items.where((i) => _favourites.contains(i.name)).toList();
+    return _page([
+      _title('Your favourites'),
+      _grid(saved, 'Tap the heart on an item to save it here.'),
+    ]);
   }
-}
 
-class _FavouritesTab extends StatelessWidget {
-  final List<Item> items;
-  final Set<String> favourites;
-  final ValueChanged<String> onFavourite;
-
-  const _FavouritesTab({
-    required this.items,
-    required this.favourites,
-    required this.onFavourite,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 22, 20, 18),
-          child: Text('Your favourites',
-              style: TextStyle(fontFamily: 'DMSerifDisplay', fontSize: 30)),
-        ),
-        Expanded(
-          child: items.isEmpty
-              ? const Center(
-                  child: Text('Tap the heart on an item to save it here.'))
-              : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 14,
-                    crossAxisSpacing: 14,
-                    childAspectRatio: .72,
-                  ),
-                  itemCount: items.length,
-                  itemBuilder: (_, index) => ItemCard(
-                    item: items[index],
-                    isFavourite: favourites.contains(items[index].name),
-                    onHeartTap: () => onFavourite(items[index].name),
-                  ),
-                ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ProfileTab extends StatelessWidget {
-  const _ProfileTab();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        const Text('Your circle',
-            style: TextStyle(fontFamily: 'DMSerifDisplay', fontSize: 30)),
-        const SizedBox(height: 24),
-        const CircleAvatar(
-          radius: 42,
-          backgroundColor: AppColors.field,
-          child: Icon(Icons.person_rounded, size: 42, color: AppColors.rust),
-        ),
-        const SizedBox(height: 14),
-        const Text('Vintage Lover',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
-        const Text('member@thethriftandvint.com',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.muted)),
-        const SizedBox(height: 30),
-        const _ProfileTile(
-            icon: Icons.shopping_bag_outlined,
-            title: 'My orders',
-            subtitle: '3 recent orders'),
-        const _ProfileTile(
-            icon: Icons.sell_outlined,
-            title: 'My listings',
-            subtitle: '2 active listings'),
-        const _ProfileTile(
-            icon: Icons.settings_outlined,
-            title: 'Settings',
-            subtitle: 'Account and preferences'),
-        const SizedBox(height: 18),
-        PrimaryButton(
-          label: 'Log out',
-          onPressed: () => Navigator.pushNamedAndRemoveUntil(
-              context, Routes.login, (_) => false),
-        ),
-      ],
-    );
-  }
-}
-
-class _ProfileTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  const _ProfileTile(
-      {required this.icon, required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      color: Colors.white,
-      child: ListTile(
-        leading: Icon(icon, color: AppColors.rust),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right_rounded),
+  Widget _profileTab() => _page([
+    _title('Your circle'),
+    const Center(
+      child: CircleAvatar(
+        radius: 42,
+        backgroundColor: AppColors.field,
+        backgroundImage: AssetImage('$_img/profile-bobby.jpg'),
       ),
-    );
-  }
-}
+    ),
+    const SizedBox(height: 14),
+    const Text(
+      'Bobby Tamang',
+      textAlign: TextAlign.center,
+      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+    ),
+    const Text(
+      'Bobby@gmail',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: AppColors.muted),
+    ),
+    const SizedBox(height: 30),
+    _profileTile(Icons.shopping_bag_outlined, 'My orders', '3 recent orders'),
+    _profileTile(Icons.sell_outlined, 'My listings', '2 active listings'),
+    _profileTile(
+      Icons.settings_outlined,
+      'Settings',
+      'Account and preferences',
+    ),
+    const SizedBox(height: 18),
+    PrimaryButton(label: 'Log out', onPressed: _logout),
+  ]);
 
-class _SearchField extends StatelessWidget {
-  final ValueChanged<String> onChanged;
+  // ---------- Reusable pieces ----------
 
-  const _SearchField({required this.onChanged});
+  // A scrollable page with padding.
+  Widget _page(List<Widget> children) => SingleChildScrollView(
+    padding: const EdgeInsets.all(20),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    ),
+  );
 
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      onChanged: onChanged,
+  Widget _title(String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 18),
+    child: Text(
+      text,
+      style: const TextStyle(fontFamily: 'DMSerifDisplay', fontSize: 30),
+    ),
+  );
+
+  // Search box, category chips and results (used by Home and Browse).
+  List<Widget> _shopSection() => [
+    TextField(
+      onChanged: (value) => setState(() => _search = value),
       decoration: InputDecoration(
         hintText: 'Search pre-loved finds',
         prefixIcon: const Icon(Icons.search_rounded),
@@ -463,42 +281,119 @@ class _SearchField extends StatelessWidget {
           borderSide: BorderSide.none,
         ),
       ),
-    );
-  }
-}
-
-class _CategoryRow extends StatelessWidget {
-  final String selected;
-  final ValueChanged<String> onSelected;
-
-  const _CategoryRow({required this.selected, required this.onSelected});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 38,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
+    ),
+    const SizedBox(height: 14),
+    SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
         children: [
           for (final category in categories)
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
                 label: Text(category),
-                selected: selected == category,
+                selected: _category == category,
                 selectedColor: AppColors.orange,
                 labelStyle: TextStyle(
-                  color: selected == category ? Colors.white : AppColors.text,
+                  color: _category == category ? Colors.white : AppColors.text,
                   fontWeight: FontWeight.w600,
                 ),
-                onSelected: (_) => onSelected(category),
+                onSelected: (_) => setState(() => _category = category),
               ),
             ),
         ],
       ),
+    ),
+    const SizedBox(height: 16),
+    _grid(_visibleItems, 'No items found'),
+  ];
+
+  // Two-column grid of items, or a message if the list is empty.
+  Widget _grid(List<Item> list, String emptyMessage) {
+    if (list.isEmpty) return Center(child: Text(emptyMessage));
+
+    return GridView.count(
+      crossAxisCount: 2,
+      mainAxisSpacing: 14,
+      crossAxisSpacing: 14,
+      childAspectRatio: .72,
+      padding: EdgeInsets.zero,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(), // the page scrolls instead
+      children: [
+        for (final item in list)
+          ItemCard(
+            item: item,
+            isFavourite: _favourites.contains(item.name),
+            // Add to favourites; if already there, remove it.
+            onHeartTap: () => setState(() {
+              if (!_favourites.remove(item.name)) _favourites.add(item.name);
+            }),
+          ),
+      ],
     );
   }
+
+  Widget _banner() => Container(
+    padding: const EdgeInsets.all(22),
+    decoration: BoxDecoration(
+      color: AppColors.rust,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'NEW CIRCLE DROP',
+          style: TextStyle(
+            color: Colors.white70,
+            fontSize: 12,
+            letterSpacing: 1.4,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 8),
+        Text(
+          'Good finds,\nsmaller footprint.',
+          style: TextStyle(
+            color: Colors.white,
+            fontFamily: 'DMSerifDisplay',
+            fontSize: 30,
+            height: 1.05,
+          ),
+        ),
+        SizedBox(height: 10),
+        Text(
+          'Fresh pre-loved pieces added by the community.',
+          style: TextStyle(color: Colors.white70, fontSize: 13),
+        ),
+      ],
+    ),
+  );
+
+  NavigationDestination _navItem(
+    IconData icon,
+    IconData selected,
+    String label,
+  ) => NavigationDestination(
+    icon: Icon(icon),
+    selectedIcon: Icon(selected),
+    label: label,
+  );
+
+  Widget _profileTile(IconData icon, String title, String subtitle) => Card(
+    margin: const EdgeInsets.only(bottom: 10),
+    color: Colors.white,
+    child: ListTile(
+      leading: Icon(icon, color: AppColors.rust),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right_rounded),
+    ),
+  );
 }
+
+// ---------- Product card ----------
 
 class ItemCard extends StatelessWidget {
   final Item item;
@@ -514,82 +409,83 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .06),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+    return Card(
+      margin: EdgeInsets.zero,
+      color: Colors.white,
+      clipBehavior: Clip.antiAlias, // keeps the image inside rounded corners
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Image with the heart button on top
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  item.imagePath,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => ColoredBox(
+                    color: item.color,
+                    child: Icon(item.icon, size: 58, color: AppColors.rust),
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: IconButton.filled(
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white.withValues(alpha: .9),
+                    ),
+                    onPressed: onHeartTap,
+                    icon: Icon(
+                      isFavourite
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      color: isFavourite ? AppColors.error : AppColors.rust,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Name, condition, size and price
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${item.condition} · ${item.price}',
+                  style: const TextStyle(
+                    color: AppColors.rust,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Size: ${item.size}',
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    child: Image.asset(
-                      item.imagePath,
-                      fit: item.imagePath.contains('figma') ||
-                              item.imagePath.contains('ragstock') ||
-                              item.imagePath.contains('shoeinn')
-                          ? BoxFit.contain
-                          : BoxFit.cover,
-                      errorBuilder: (_, _, _) => Container(
-                        color: item.color,
-                        alignment: Alignment.center,
-                        child: Icon(item.icon,
-                            size: 58, color: AppColors.rust),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: IconButton(
-                      style: IconButton.styleFrom(
-                          backgroundColor: Colors.white.withValues(alpha: .9)),
-                      onPressed: onHeartTap,
-                      icon: Icon(
-                        isFavourite
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
-                        color: isFavourite ? AppColors.error : AppColors.rust,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w600, fontSize: 13)),
-                  const SizedBox(height: 4),
-                  Text('${item.condition} · ${item.price}',
-                      style: const TextStyle(
-                          color: AppColors.rust,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12)),
-                ],
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
