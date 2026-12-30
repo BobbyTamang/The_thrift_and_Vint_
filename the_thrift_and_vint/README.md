@@ -22,6 +22,19 @@ navigation, search, category filters, favorites, and a profile area.
 
 This project is a starting point for a Flutter application.
 
+Run the app:
+
+```sh
+flutter pub get
+flutter run
+```
+
+Run the dashboard widget test:
+
+```sh
+flutter test lib/widgets/widget_test.dart
+```
+
 A few resources to get you started if this is your first Flutter project:
 
 - [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
