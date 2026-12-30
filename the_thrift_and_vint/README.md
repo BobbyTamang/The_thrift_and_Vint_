@@ -11,6 +11,9 @@ navigation, search, category filters, favorites, and a profile area.
 
 - Dashboard with Home, Browse, Favorites, and Profile bottom navigation.
 - Dummy catalog data, category filters, search, and favorites.
+- Catalog cards show condition, size, price, image, and fallback icon.
+- Catalog includes jackets, dresses, shirts, sweaters, jeans, accessories,
+  and shoes with Nepali rupee pricing.
 - Local Poppins and DM Serif Display fonts.
 - Redesigned splash, onboarding, login, signup, and dashboard pages.
 - Dashboard widget test for bottom navigation.
